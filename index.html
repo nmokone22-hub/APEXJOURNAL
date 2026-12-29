@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="APEXJOURNAL — a clean, private trading journal and performance dashboard.">
+  <title>APEXJOURNAL | Trading Journal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="APEXJOURNAL home">
+        <span class="brand-mark">A</span><span>APEX<span class="brand-light">JOURNAL</span></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav">
+        <button class="nav-link active" data-view="overview"><span>◫</span> Overview</button>
+        <button class="nav-link" data-view="trades"><span>▤</span> Trade history</button>
+        <button class="nav-link" data-view="analytics"><span>⌁</span> Analytics</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="privacy-card"><span class="privacy-dot"></span><div><b>Your journal is private</b><small>Data stays in this browser</small></div></div>
+        <div class="profile"><div class="avatar">AJ</div><div><b>My trading desk</b><small>Personal workspace</small></div></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuBtn" aria-label="Open menu">☰</button>
+        <div><div class="eyebrow" id="todayLabel">TRADING WORKSPACE</div><h1 id="pageTitle">Overview</h1></div>
+        <div class="top-actions"><span class="local-pill"><i></i> Local journal</span><button class="primary-btn" id="addTradeTop">＋ Add trade</button></div>
+      </header>
+
+      <section class="view active-view" id="overviewView">
+        <div class="welcome-row"><div><h2>Stay sharp. Trade with purpose.</h2><p>Track your decisions, understand your numbers, and build consistency.</p></div><div class="date-chip" id="dateChip"></div></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>NET PROFIT / LOSS</span><span class="stat-icon">↗</span></div><strong id="netPnl">$0.00</strong><small id="pnlCaption">Across all recorded trades</small></article>
+          <article class="stat-card"><div class="stat-top"><span>WIN RATE</span><span class="stat-icon">◎</span></div><strong id="winRate">0%</strong><small id="winCaption">0 wins · 0 losses</small></article>
+          <article class="stat-card"><div class="stat-top"><span>TOTAL TRADES</span><span class="stat-icon">▤</span></div><strong id="totalTrades">0</strong><small>Trades in your journal</small></article>
+          <article class="stat-card"><div class="stat-top"><span>AVERAGE R:R</span><span class="stat-icon">⌁</span></div><strong id="avgRR">0.00R</strong><small>Average recorded risk-to-reward</small></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel performance-panel">
+            <div class="panel-heading"><div><h3>Performance overview</h3><p>Your cumulative profit and loss</p></div><span class="period-label">ALL TIME</span></div>
+            <div class="chart-wrap"><canvas id="equityChart" aria-label="Cumulative profit and loss chart"></canvas><div class="chart-empty" id="chartEmpty">Add your first trade to see your performance.</div></div>
+          </article>
+          <article class="panel breakdown-panel">
+            <div class="panel-heading"><div><h3>Trade outcomes</h3><p>Wins, losses and breakeven</p></div></div>
+            <div class="donut-area"><div class="donut" id="outcomeDonut"><div><strong id="donutTotal">0</strong><small>TRADES</small></div></div></div>
+            <div class="legend"><span><i class="green"></i> Wins <b id="legendWins">0</b></span><span><i class="red"></i> Losses <b id="legendLosses">0</b></span><span><i class="grey"></i> Breakeven <b id="legendBE">0</b></span></div>
+          </article>
+        </div>
+        <article class="panel recent-panel">
+          <div class="panel-heading"><div><h3>Recent trades</h3><p>Your latest journal entries</p></div><button class="text-btn" data-goto="trades">View all →</button></div>
+          <div class="table-scroll"><table><thead><tr><th>INSTRUMENT</th><th>TYPE</th><th>DATE</th><th>RESULT</th><th>NOTES</th></tr></thead><tbody id="recentBody"></tbody></table></div>
+          <div class="empty-state" id="recentEmpty"><div class="empty-icon">＋</div><b>No trades recorded yet</b><p>Add your first trade to start building your journal.</p><button class="primary-btn" id="emptyAdd">Add your first trade</button></div>
+        </article>
+        <div class="disclaimer">APEXJOURNAL is a personal record-keeping tool, not financial advice or a trading signal service.</div>
+      </section>
+
+      <section class="view" id="tradesView">
+        <div class="section-intro"><div><h2>Your trade journal</h2><p>A record of every setup, decision and outcome.</p></div><button class="primary-btn" id="addTradeList">＋ Add trade</button></div>
+        <article class="panel"><div class="filter-row"><input id="searchTrades" type="search" placeholder="Search instrument or notes…"><select id="resultFilter"><option value="all">All outcomes</option><option value="win">Wins</option><option value="loss">Losses</option><option value="be">Breakeven</option></select></div>
+          <div class="table-scroll"><table><thead><tr><th>INSTRUMENT</th><th>TYPE</th><th>DATE</th><th>ENTRY</th><th>EXIT</th><th>RESULT</th><th>R:R</th><th></th></tr></thead><tbody id="tradesBody"></tbody></table></div>
+          <div class="empty-state" id="tradesEmpty"><div class="empty-icon">▤</div><b>No matching trades</b><p>Try another search or add a trade.</p></div>
+        </article>
+      </section>
+
+      <section class="view" id="analyticsView">
+        <div class="section-intro"><div><h2>Performance analytics</h2><p>Use your journal data to review your process.</p></div></div>
+        <div class="stats-grid analytics-stats">
+          <article class="stat-card"><div class="stat-top"><span>BEST TRADE</span><span class="stat-icon">↗</span></div><strong id="bestTrade">$0.00</strong><small>Highest recorded result</small></article>
+          <article class="stat-card"><div class="stat-top"><span>WORST TRADE</span><span class="stat-icon">↘</span></div><strong id="worstTrade">$0.00</strong><small>Lowest recorded result</small></article>
+          <article class="stat-card"><div class="stat-top"><span>PROFIT FACTOR</span><span class="stat-icon">⌁</span></div><strong id="profitFactor">—</strong><small>Gross profit ÷ gross loss</small></article>
+          <article class="stat-card"><div class="stat-top"><span>AVERAGE RESULT</span><span class="stat-icon">∑</span></div><strong id="avgResult">$0.00</strong><small>Average P/L per trade</small></article>
+        </div>
+        <article class="panel"><div class="panel-heading"><div><h3>Review your process</h3><p>Useful questions to ask after each session</p></div></div><div class="review-grid"><div class="review-item"><span>01</span><b>Did I follow my plan?</b><p>Compare your execution with the rules you set before entering.</p></div><div class="review-item"><span>02</span><b>Was the risk appropriate?</b><p>Review position sizing and whether the planned risk was respected.</p></div><div class="review-item"><span>03</span><b>What can I improve?</b><p>Look for repeat patterns in your notes, not just the final result.</p></div></div></article>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="tradeModal" aria-hidden="true">
+    <form class="modal" id="tradeForm">
+      <div class="modal-head"><div><span class="eyebrow">JOURNAL ENTRY</span><h2>Add a trade</h2></div><button type="button" class="close-btn" id="closeModal" aria-label="Close">×</button></div>
+      <div class="form-grid">
+        <label>Instrument<input name="instrument" placeholder="e.g. EUR/USD, BTC/USD" required maxlength="30"></label>
+        <label>Direction<select name="direction"><option value="Long">Long</option><option value="Short">Short</option></select></label>
+        <label>Date<input name="date" type="date" required></label>
+        <label>Result (profit/loss)<div class="input-prefix"><span>$</span><input name="pnl" type="number" step="0.01" placeholder="e.g. 125.50" required></div></label>
+        <label>Entry price<input name="entry" type="number" step="any" min="0" placeholder="Optional"></label>
+        <label>Exit price<input name="exit" type="number" step="any" min="0" placeholder="Optional"></label>
+        <label>Risk-to-reward (R)<input name="rr" type="number" step="0.01" min="0" placeholder="e.g. 2"></label>
+        <label>Setup / strategy<input name="strategy" placeholder="e.g. Breakout"></label>
+        <label class="full">Notes<textarea name="notes" rows="3" placeholder="What did you notice? Did you follow your plan?"></textarea></label>
+      </div>
+      <p class="form-hint">Enter profit as a positive number and loss as a negative number. Data is saved in this browser only.</p>
+      <div class="modal-actions"><button type="button" class="secondary-btn" id="cancelModal">Cancel</button><button class="primary-btn" type="submit">Save trade</button></div>
+    </form>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
